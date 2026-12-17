@@ -2425,7 +2425,7 @@ input { font-family:inherit; }
 
 /* ===== 浮动语音播放器 ===== */
 .tts-player-bar {
-  position:fixed; bottom:0; left:0; right:0; z-index:10000;
+  position:fixed; bottom:52px; left:0; right:0; z-index:10000;
   background:rgba(22,33,62,0.97); padding:8px 12px;
   display:none; align-items:center; gap:8px;
   box-shadow:0 -2px 16px rgba(0,0,0,0.2);
@@ -2722,6 +2722,28 @@ input { font-family:inherit; }
 #mathProblem::after, #thinkQuestion::after { content: ' \1F50A'; font-size: .55em; opacity: .4; vertical-align: middle; margin-left: 4px; }
 .cx-qping { animation: cxQPing .42s ease; }
 @keyframes cxQPing { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+/* 底部双入口：左 辰星工作台 / 右 考研工作台 */
+.cx-bottom-entry {
+  position:fixed; left:0; right:0; bottom:0; z-index:9000;
+  display:flex; height:52px;
+  background:linear-gradient(180deg,#241f5e,#16133f);
+  border-top:1px solid rgba(255,255,255,0.16);
+  box-shadow:0 -4px 18px rgba(0,0,0,0.25);
+}
+.cx-bottom-entry button {
+  flex:1; min-width:0; height:52px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  border:none; background:transparent; color:#fff; cursor:pointer;
+  font-family:inherit; font-size:15px; font-weight:700; letter-spacing:.5px;
+  padding:0 8px; white-space:nowrap;
+}
+.cx-bottom-entry button:active { opacity:.72; }
+.cx-bottom-entry .cx-be-home { background:rgba(108,92,231,0.30); }
+.cx-bottom-entry .cx-be-ky { background:rgba(255,159,67,0.32); color:#ffe3bf; }
+.cx-bottom-entry .cx-be-ico { font-size:18px; line-height:1; }
+.app-layout { height:calc(100vh - 52px) !important; }
+.tts-player-bar { bottom:52px !important; }
 </style>
 </head>
 <body>
@@ -2882,9 +2904,6 @@ input { font-family:inherit; }
     <div class="nav-cat" id="parentNavCat" style="display:none;">👨‍👩‍👧 家长中心</div>
     <button class="nav-btn" id="parentNavBtn" data-module="parent" onclick="switchModule('parent')" style="display:none;">
       <span class="nav-icon">📊</span><span class="nav-label">学习统计</span>
-    </button>
-    <button class="nav-btn" id="kaoyanNavBtn" onclick="openKaoyan()" style="display:none;" title="打开考研工作台">
-      <span class="nav-icon">🎓</span><span class="nav-label">考研工作台</span>
     </button>
     <div class="nav-cat">🌟 拓展</div>
     <button class="nav-btn" data-module="emotion" onclick="switchModule('emotion')">
@@ -4467,7 +4486,6 @@ function onLoginSuccess() {
   if (currentUser.role === 'parent') {
     document.getElementById('parentNavCat').style.display = 'block';
     document.getElementById('parentNavBtn').style.display = 'flex';
-    var kyBtn = document.getElementById('kaoyanNavBtn'); if (kyBtn) kyBtn.style.display = 'flex';
     navUserEl.style.background = 'linear-gradient(135deg,#ff6b6b,#ee5a24)';
     navUserEl.style.color = '#fff';
     // 家长登录后直接跳转到家长中心
@@ -4477,7 +4495,6 @@ function onLoginSuccess() {
   } else {
     document.getElementById('parentNavCat').style.display = 'none';
     document.getElementById('parentNavBtn').style.display = 'none';
-    var kyBtn = document.getElementById('kaoyanNavBtn'); if (kyBtn) kyBtn.style.display = 'none';
     navUserEl.style.background = '';
     navUserEl.style.color = '';
   }
@@ -37291,6 +37308,28 @@ function openKaoyan() {
   try { if (typeof saveAllData === 'function') saveAllData(); } catch (e) {}
   window.location.href = KAOYAN_URL;
 }
+
+// 回辰星工作台首页（底部左入口）
+function cxGoHome() {
+  try { if (typeof switchModule === 'function') switchModule('home'); } catch (e) {}
+  try { window.scrollTo(0, 0); } catch (e) {}
+  try { var ma = document.getElementById('mainArea'); if (ma) ma.scrollTop = 0; } catch (e) {}
+}
+
+// 底部双入口条（常驻屏幕最下面）：左 辰星工作台 / 右 考研工作台
+(function () {
+  function cxBuildBottomEntry() {
+    if (document.getElementById('cxBottomEntry')) return;
+    var bar = document.createElement('div');
+    bar.id = 'cxBottomEntry';
+    bar.className = 'cx-bottom-entry';
+    bar.innerHTML = '<button class="cx-be-home" type="button" onclick="cxGoHome()"><span class="cx-be-ico">🏠</span><span>辰星工作台</span></button>' +
+                    '<button class="cx-be-ky" type="button" onclick="openKaoyan()"><span class="cx-be-ico">🎓</span><span>考研工作台</span></button>';
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cxBuildBottomEntry);
+  else cxBuildBottomEntry();
+})();
 
 // 家长登录入口（导航栏🔑按钮）
 function showParentLogin() {
