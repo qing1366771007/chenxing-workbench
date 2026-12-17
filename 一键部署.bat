@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-cd /d "E:\青的数据\青的obsidian\辰星工作台"
+cd /d "E:\青的数据\青的obsidian\工作台软件\辰星工作台"
 
 REM ============================================
 REM  ⚠️ 安全改动（2026-10-03）
@@ -26,5 +26,5 @@ if "%GITHUB_TOKEN%"=="" (
     exit /b 1
 )
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:\青的数据\青的obsidian\辰星工作台\deploy-github.ps1" -Token "%GITHUB_TOKEN%"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "E:\青的数据\青的obsidian\工作台软件\辰星工作台\deploy-github.ps1" -Token "%GITHUB_TOKEN%"
 pause

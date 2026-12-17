@@ -2883,6 +2883,9 @@ input { font-family:inherit; }
     <button class="nav-btn" id="parentNavBtn" data-module="parent" onclick="switchModule('parent')" style="display:none;">
       <span class="nav-icon">📊</span><span class="nav-label">学习统计</span>
     </button>
+    <button class="nav-btn" id="kaoyanNavBtn" onclick="openKaoyan()" style="display:none;" title="打开考研工作台">
+      <span class="nav-icon">🎓</span><span class="nav-label">考研工作台</span>
+    </button>
     <div class="nav-cat">🌟 拓展</div>
     <button class="nav-btn" data-module="emotion" onclick="switchModule('emotion')">
       <span class="nav-icon">💬</span><span class="nav-label">情绪词</span>
@@ -4464,6 +4467,7 @@ function onLoginSuccess() {
   if (currentUser.role === 'parent') {
     document.getElementById('parentNavCat').style.display = 'block';
     document.getElementById('parentNavBtn').style.display = 'flex';
+    var kyBtn = document.getElementById('kaoyanNavBtn'); if (kyBtn) kyBtn.style.display = 'flex';
     navUserEl.style.background = 'linear-gradient(135deg,#ff6b6b,#ee5a24)';
     navUserEl.style.color = '#fff';
     // 家长登录后直接跳转到家长中心
@@ -4473,6 +4477,7 @@ function onLoginSuccess() {
   } else {
     document.getElementById('parentNavCat').style.display = 'none';
     document.getElementById('parentNavBtn').style.display = 'none';
+    var kyBtn = document.getElementById('kaoyanNavBtn'); if (kyBtn) kyBtn.style.display = 'none';
     navUserEl.style.background = '';
     navUserEl.style.color = '';
   }
@@ -37278,6 +37283,13 @@ function doLogout(silent) {
   if (!silent && checkCloudAvailable()) {
     setTimeout(silentBackgroundLogin, 1500);
   }
+}
+
+// 打开考研工作台：App 内 WebView 直接跳转（返回键可回辰星）
+var KAOYAN_URL = 'https://kaoyan-workbench-35941.app.workbuddy.host/?sharecode=UHBU67XGHK';
+function openKaoyan() {
+  try { if (typeof saveAllData === 'function') saveAllData(); } catch (e) {}
+  window.location.href = KAOYAN_URL;
 }
 
 // 家长登录入口（导航栏🔑按钮）

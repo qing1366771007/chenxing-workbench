@@ -7,7 +7,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$baseDir = "E:\青的obsidian\辰星工作台"
+$baseDir = "E:\青的数据\青的obsidian\工作台软件\辰星工作台"
 $repoName = "chenxing-study"
 $headers = @{
     "Authorization" = "Bearer $Token"
